@@ -1,0 +1,86 @@
+.scenario-selector {
+  height: 100%;
+  overflow-y: auto;
+  background: #FFFFFF;
+  padding: var(--spacing-md);
+}
+
+.scenario-selector__header {
+  padding-top: var(--spacing-lg);
+  padding-bottom: var(--spacing-lg);
+  text-align: center;
+}
+
+.scenario-selector__title {
+  font-size: var(--font-title);
+  font-weight: 700;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.scenario-selector__subtitle {
+  font-size: var(--font-body);
+  color: var(--text-secondary);
+  margin-top: var(--spacing-xs);
+}
+
+.scenario-selector__cards {
+  display: flex;
+  flex-direction: column;
+  gap: var(--spacing-sm);
+}
+
+.scenario-card {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 80px;
+  padding: var(--spacing-md);
+  background: #FFFFFF;
+  border: 2px solid var(--border-default);
+  border-radius: var(--radius-card);
+  gap: var(--spacing-sm);
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.15s, background 0.15s;
+}
+
+.scenario-card:hover {
+  border-color: var(--clara-purple);
+  background: var(--clara-purple-light);
+}
+
+.scenario-card:active {
+  transform: scale(0.97);
+}
+
+.scenario-card__icon {
+  font-size: 36px;
+  flex-shrink: 0;
+  width: 48px;
+  text-align: center;
+}
+
+.scenario-card__text {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  gap: 4px;
+}
+
+.scenario-card__title {
+  font-size: 20px;
+  font-weight: 600;
+  color: var(--text-primary);
+}
+
+.scenario-card__subtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.scenario-card__chevron {
+  font-size: 24px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
