@@ -1,27 +1,102 @@
-import { useState } from 'react'
+import { useState, useCallback } from 'react'
 import PhoneMockup from './components/PhoneMockup'
+import ClaraIcon from './components/ClaraIcon'
+import ClaraOverlay from './components/ClaraOverlay'
+import ScenarioSelector from './screens/ScenarioSelector'
+import BcpFlow, { BCP_STEPS_SCREEN0 } from './screens/bcp/BcpFlow'
+import TottusFlow, { TOTTUS_STEPS_SCREEN0 } from './screens/tottus/TottusFlow'
+import AfpFlow, { AFP_STEPS_SCREEN0 } from './screens/afp/AfpFlow'
+import { useClaraGuide } from './hooks/useClaraGuide'
+import { useAudio } from './hooks/useAudio'
 import './App.css'
 
 export default function App() {
   const [phoneVariant, setPhoneVariant] = useState('ios')
   const [activeScenario, setActiveScenario] = useState(null) // null | 'bcp' | 'tottus' | 'afp'
-  const [currentScreen, setCurrentScreen] = useState(0)
-  const [claraState, setClaraState] = useState({
-    isActive: false,
-    currentStep: -1,
-    steps: [],
-  })
+
+  const { isActive, currentStep, steps, activate, deactivate, nextStep, prevStep, isStepActive } =
+    useClaraGuide()
+  const { speak, stop } = useAudio()
+
+  const claraState = { isActive, currentStep, steps }
+
+  const setClaraState = useCallback(
+    (updater) => {
+      const next = typeof updater === 'function' ? updater(claraState) : updater
+      if (next.isActive && next.steps.length > 0) {
+        activate(next.steps)
+      } else if (!next.isActive) {
+        deactivate()
+      }
+    },
+    [claraState, activate, deactivate]
+  )
 
   const handleScenarioSelect = (scenario) => {
     setActiveScenario(scenario)
-    setCurrentScreen(0)
-    setClaraState({ isActive: false, currentStep: -1, steps: [] })
+    deactivate()
   }
 
   const handleBack = () => {
     setActiveScenario(null)
-    setCurrentScreen(0)
-    setClaraState({ isActive: false, currentStep: -1, steps: [] })
+    deactivate()
+    stop()
+  }
+
+  const getInitialSteps = (scenario) => {
+    if (scenario === 'bcp') return BCP_STEPS_SCREEN0
+    if (scenario === 'tottus') return TOTTUS_STEPS_SCREEN0
+    if (scenario === 'afp') return AFP_STEPS_SCREEN0
+    return []
+  }
+
+  const handleClaraToggle = () => {
+    if (isActive) {
+      deactivate()
+      stop()
+    } else {
+      const initialSteps = getInitialSteps(activeScenario)
+      if (initialSteps.length > 0) {
+        activate(initialSteps)
+      }
+    }
+  }
+
+  const renderScenario = () => {
+    if (!activeScenario) {
+      return <ScenarioSelector onSelect={handleScenarioSelect} />
+    }
+    if (activeScenario === 'bcp') {
+      return (
+        <BcpFlow
+          onBack={handleBack}
+          claraState={claraState}
+          setClaraState={setClaraState}
+          isStepActive={isStepActive}
+        />
+      )
+    }
+    if (activeScenario === 'tottus') {
+      return (
+        <TottusFlow
+          onBack={handleBack}
+          claraState={claraState}
+          setClaraState={setClaraState}
+          isStepActive={isStepActive}
+        />
+      )
+    }
+    if (activeScenario === 'afp') {
+      return (
+        <AfpFlow
+          onBack={handleBack}
+          claraState={claraState}
+          setClaraState={setClaraState}
+          isStepActive={isStepActive}
+        />
+      )
+    }
+    return null
   }
 
   return (
@@ -43,11 +118,26 @@ export default function App() {
 
       <div className="app__frame-wrapper">
         <PhoneMockup variant={phoneVariant}>
-          {/* Scenario content will be rendered here in Task 14 */}
-          <div style={{ padding: '20px', textAlign: 'center', marginTop: '100px', color: '#666' }}>
-            <p style={{ fontSize: '22px' }}>Clara MVP</p>
-            <p style={{ fontSize: '16px', marginTop: '8px' }}>Escenarios próximamente...</p>
-          </div>
+          {renderScenario()}
+
+          {activeScenario && (
+            <>
+              <ClaraIcon
+                isActive={isActive}
+                onToggle={handleClaraToggle}
+                phoneVariant={phoneVariant}
+              />
+              <ClaraOverlay
+                isActive={isActive}
+                currentStep={currentStep}
+                steps={steps}
+                onNext={nextStep}
+                onPrev={prevStep}
+                speak={speak}
+                stop={stop}
+              />
+            </>
+          )}
         </PhoneMockup>
       </div>
     </div>
