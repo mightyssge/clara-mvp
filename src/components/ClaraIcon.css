@@ -1,0 +1,34 @@
+.clara-icon {
+  position: absolute;
+  right: 16px;
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  background: var(--clara-purple);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 2px;
+  box-shadow: 0 4px 16px rgba(107, 79, 191, 0.4);
+  cursor: pointer;
+  border: none;
+  transition: transform 0.15s;
+  z-index: 100;
+}
+
+.clara-icon:active {
+  transform: scale(0.93);
+}
+
+.clara-icon--active {
+  animation: ring-pulse 1.5s ease-out infinite;
+}
+
+.clara-icon__label {
+  font-size: 11px;
+  font-weight: 700;
+  color: white;
+  letter-spacing: 0.5px;
+  line-height: 1;
+}
