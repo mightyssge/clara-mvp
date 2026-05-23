@@ -1,0 +1,20 @@
+:root {
+  --clara-purple: #6B4FBF;
+  --clara-purple-light: #EDE8F9;
+  --clara-orange: #FF6B35;
+  --clara-orange-shadow: rgba(255, 107, 53, 0.2);
+  --text-primary: #1A1A1A;
+  --text-secondary: #666666;
+  --border-default: #E0E0E0;
+  --bg-page: #F8F8F8;
+  --touch-min: 60px;
+  --font-body: 18px;
+  --font-label: 22px;
+  --font-title: 26px;
+  --radius-card: 16px;
+  --radius-button: 16px;
+  --spacing-xs: 8px;
+  --spacing-sm: 16px;
+  --spacing-md: 20px;
+  --spacing-lg: 32px;
+}
