@@ -1,0 +1,102 @@
+.phone-mockup {
+  display: flex;
+  flex-direction: column;
+  position: relative;
+  background: #FFFFFF;
+  overflow: hidden;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+}
+
+.phone-mockup--ios {
+  width: 390px;
+  height: 844px;
+  border: 12px solid #1A1A1A;
+  border-radius: 52px;
+}
+
+.phone-mockup--android {
+  width: 375px;
+  height: 812px;
+  border: 10px solid #2A2A2A;
+  border-radius: 36px;
+}
+
+.phone-mockup__status-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 20px;
+  flex-shrink: 0;
+  position: relative;
+}
+
+.phone-mockup--ios .phone-mockup__status-bar {
+  height: 44px;
+  font-size: 14px;
+  font-weight: 600;
+}
+
+.phone-mockup--android .phone-mockup__status-bar {
+  height: 36px;
+  font-size: 12px;
+  gap: 8px;
+}
+
+.phone-mockup__notch {
+  position: absolute;
+  top: 0;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 120px;
+  height: 32px;
+  background: #1A1A1A;
+  border-radius: 0 0 20px 20px;
+}
+
+.phone-mockup__punch-hole {
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: #2A2A2A;
+}
+
+.phone-mockup__content {
+  flex: 1;
+  overflow: hidden;
+  position: relative;
+}
+
+.phone-mockup__home-indicator {
+  width: 140px;
+  height: 5px;
+  background: #1A1A1A;
+  border-radius: 4px;
+  margin: 8px auto;
+  flex-shrink: 0;
+}
+
+.phone-mockup__nav-bar {
+  height: 48px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 48px;
+  flex-shrink: 0;
+  border-top: 1px solid #E0E0E0;
+}
+
+.phone-mockup__nav-bar span {
+  font-size: 20px;
+  color: #888888;
+  cursor: default;
+}
+
+.phone-mockup__status-icons {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.phone-mockup__status-time {
+  font-weight: 600;
+}
