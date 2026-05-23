@@ -1,0 +1,159 @@
+.bcp-screen {
+  height: 100%;
+  overflow-y: auto;
+  background: #FFFFFF;
+  display: flex;
+  flex-direction: column;
+}
+
+.bcp-header {
+  background: #00A3E0;
+  padding: 16px 20px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-shrink: 0;
+}
+
+.bcp-header__back {
+  color: white;
+  font-size: 22px;
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+}
+
+.bcp-header__logo {
+  font-size: 24px;
+  font-weight: 900;
+  color: white;
+  letter-spacing: -1px;
+}
+
+.bcp-header__tagline {
+  font-size: 11px;
+  color: rgba(255,255,255,0.8);
+  margin-top: 2px;
+}
+
+.bcp-header__title {
+  font-size: 20px;
+  font-weight: 700;
+  color: white;
+}
+
+.bcp-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  padding: 24px 20px;
+}
+
+.bcp-option {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  min-height: 90px;
+  padding: 16px 12px;
+  border-radius: 16px;
+  border: 2px solid #E0E0E0;
+  background: #FFFFFF;
+  cursor: pointer;
+  gap: 8px;
+  font-size: 15px;
+  font-weight: 600;
+  color: #1A1A1A;
+  text-align: center;
+  transition: border-color 0.15s;
+}
+
+.bcp-option:active {
+  transform: scale(0.96);
+}
+
+.bcp-option__icon {
+  font-size: 28px;
+}
+
+.bcp-option--primary {
+  border-color: #00A3E0;
+  background: #E6F7FF;
+  color: #00A3E0;
+}
+
+.bcp-form {
+  padding: 24px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  flex: 1;
+}
+
+.bcp-field {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.bcp-field label {
+  font-size: 16px;
+  font-weight: 600;
+  color: #1A1A1A;
+}
+
+.bcp-field select,
+.bcp-field input {
+  height: 56px;
+  border: 2px solid #E0E0E0;
+  border-radius: 12px;
+  padding: 0 16px;
+  font-size: 17px;
+  color: #1A1A1A;
+  background: #FFFFFF;
+  width: 100%;
+  outline: none;
+}
+
+.bcp-field select:focus,
+.bcp-field input:focus {
+  border-color: #00A3E0;
+}
+
+.bcp-summary {
+  background: #F5F5F5;
+  border-radius: 12px;
+  padding: 16px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.bcp-summary__label {
+  font-size: 16px;
+  color: #666;
+}
+
+.bcp-summary__amount {
+  font-size: 22px;
+  font-weight: 700;
+  color: #1A1A1A;
+}
+
+.bcp-btn-confirm {
+  width: 100%;
+  height: 64px;
+  background: #00A3E0;
+  color: white;
+  font-size: 18px;
+  font-weight: 700;
+  border: none;
+  border-radius: 16px;
+  cursor: pointer;
+  margin-top: auto;
+}
+
+.bcp-btn-confirm:active {
+  transform: scale(0.97);
+}
