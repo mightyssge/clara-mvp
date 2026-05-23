@@ -42,3 +42,14 @@ input, select {
   0%, 100% { transform: scaleY(0.4); }
   50%       { transform: scaleY(1); }
 }
+
+.step-highlighter {
+  border-radius: var(--radius-card);
+  transition: box-shadow 0.2s;
+}
+
+.step-highlighter--active {
+  border: 3px solid var(--clara-orange);
+  box-shadow: 0 0 0 6px var(--clara-orange-shadow);
+  animation: highlight-pulse 1.2s ease-in-out infinite;
+}
