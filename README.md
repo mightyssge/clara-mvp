@@ -1,16 +1,73 @@
-# React + Vite
+# Clara — Asistente de accesibilidad digital
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+MVP desarrollado por el Equipo 8 para el curso de Innovación Digital — ULIMA 2026-1.
 
-Currently, two official plugins are available:
+**Problema que resuelve:** personas con baja visión que no pueden usar apps bancarias o de compras sin ayuda de otra persona. Clara las guía paso a paso con voz, resaltando cada elemento de la pantalla en el momento exacto.
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Oxc](https://oxc.rs)
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/)
+---
 
-## React Compiler
+## Cómo correr el proyecto
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+```bash
+npm install
+npm run dev
+```
 
-## Expanding the ESLint configuration
+Abre `http://localhost:5173` en el navegador. Funciona mejor en Chrome (la voz usa la API nativa del sistema).
 
-If you are developing a production application, we recommend using TypeScript with type-aware lint rules enabled. Check out the [TS template](https://github.com/vitejs/vite/tree/main/packages/create-vite/template-react-ts) for information on how to integrate TypeScript and [`typescript-eslint`](https://typescript-eslint.io) in your project.
+---
+
+## Cómo hacer la demo
+
+La app corre dentro de un mockup de celular (puedes cambiar entre iOS y Android con los botones de arriba).
+
+**Flujo sugerido para presentar:**
+
+1. **Home screen** — muestra la pantalla de bienvenida de Clara y toca "Comenzar"
+2. **Selector de escenario** — elige uno de los tres casos
+3. **Activa a Clara** — toca el ícono flotante de Clara en la pantalla del celular
+4. **Navega con los botones** — usa Siguiente / Anterior en el overlay de Clara; cada paso resalta el elemento correspondiente y lo narra en voz alta
+5. **Cambia de escenario** — usa el botón de volver para probar otro
+
+### Los tres escenarios
+
+| Escenario | Qué simula | Pasos |
+|-----------|-----------|-------|
+| **BCP** | Pago de servicios (luz, agua) | Elegir empresa → número de recibo → confirmar monto → pagar |
+| **Tottus** | Checkout de compras online | Revisar carrito → confirmar dirección → pagar |
+| **AFP Habitat** | Consulta de saldo de jubilación | Login con DNI → ver saldo → historial |
+
+**Tip para la presentación:** empieza por BCP porque es el caso más familiar para todos y muestra bien cómo funciona Clara. AFP es el más impactante visualmente porque el número grande del saldo ayuda a entender el problema de accesibilidad.
+
+---
+
+## Estructura del proyecto
+
+```
+src/
+  screens/
+    bcp/        — flujo BCP (pago de servicios)
+    tottus/     — flujo Tottus (checkout)
+    afp/        — flujo AFP Habitat (saldo)
+  components/
+    ClaraOverlay  — panel de guía con botones siguiente/anterior
+    ClaraIcon     — ícono flotante para activar a Clara
+    PhoneMockup   — el frame del celular
+  hooks/
+    useClaraGuide — lógica de pasos y resaltado
+    useAudio      — text-to-speech con la API del navegador
+```
+
+---
+
+## Tests
+
+```bash
+npm test
+```
+
+---
+
+## Audio en producción
+
+La voz actual usa la Web Speech API del navegador (gratis, sin setup). Si quieren generar archivos MP3 con voz peruana más natural, ver `AUDIO_SCRIPTS.md` — tiene todos los scripts listos para `edge-tts`.
