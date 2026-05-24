@@ -7,6 +7,7 @@ export default function ClaraOverlay({
   steps,
   onNext,
   onPrev,
+  onClose,
   speak,
   stop,
 }) {
@@ -14,7 +15,7 @@ export default function ClaraOverlay({
 
   useEffect(() => {
     if (isActive && stepData) {
-      speak(stepData.text)
+      speak(stepData.text, stepData.audio)
     }
     if (!isActive) {
       stop()
@@ -27,7 +28,7 @@ export default function ClaraOverlay({
   const isLast = currentStep === steps.length - 1
 
   return (
-    <div className="clara-overlay">
+    <div className="clara-overlay" onClick={onClose}>
       {/* Top status bar */}
       <div className="clara-overlay__top-bar">
         <div className="clara-overlay__audio-wave">
@@ -37,15 +38,27 @@ export default function ClaraOverlay({
           <span className="wave-bar" style={{ animationDelay: '0.45s' }} />
         </div>
         <span className="clara-overlay__status-text">Clara está guiando</span>
+        <button
+          className="clara-overlay__close"
+          onClick={onClose}
+          aria-label="Cerrar Clara"
+        >
+          ✕
+        </button>
       </div>
 
       {/* Bottom section: text bubble + navigation */}
-      <div className="clara-overlay__bottom">
+      <div className="clara-overlay__bottom" onClick={(e) => e.stopPropagation()}>
         {stepData && (
           <div className="clara-overlay__bubble">
             <p className="clara-overlay__bubble-text">{stepData.text}</p>
-            <div className="clara-overlay__step-indicator">
-              {currentStep + 1} / {steps.length}
+            <div className="clara-overlay__dots">
+              {steps.map((_, i) => (
+                <span
+                  key={i}
+                  className={`clara-overlay__dot${i === currentStep ? ' clara-overlay__dot--active' : ''}`}
+                />
+              ))}
             </div>
           </div>
         )}

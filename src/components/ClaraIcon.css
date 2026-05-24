@@ -1,24 +1,25 @@
 .clara-icon {
   position: absolute;
   right: 16px;
-  width: 64px;
-  height: 64px;
+  width: 68px;
+  height: 68px;
   border-radius: 50%;
-  background: var(--clara-purple);
+  background: linear-gradient(135deg, #5338A8 0%, #6B4FBF 50%, #8B6FDF 100%);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   gap: 2px;
-  box-shadow: 0 4px 16px rgba(107, 79, 191, 0.4);
+  box-shadow: 0 4px 20px rgba(83, 56, 168, 0.5), 0 1px 4px rgba(83, 56, 168, 0.3);
   cursor: pointer;
   border: none;
-  transition: transform 0.15s;
+  transition: transform 0.15s, box-shadow 0.15s;
   z-index: 100;
 }
 
 .clara-icon:active {
-  transform: scale(0.93);
+  transform: scale(0.92);
+  box-shadow: 0 2px 10px rgba(83, 56, 168, 0.4);
 }
 
 .clara-icon--active {
@@ -26,9 +27,10 @@
 }
 
 .clara-icon__label {
-  font-size: 11px;
-  font-weight: 700;
+  font-size: 10px;
+  font-weight: 800;
   color: white;
-  letter-spacing: 0.5px;
+  letter-spacing: 0.8px;
   line-height: 1;
+  text-transform: uppercase;
 }

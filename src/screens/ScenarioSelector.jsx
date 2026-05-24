@@ -26,16 +26,16 @@ export default function ScenarioSelector({ onSelect }) {
     <div className="scenario-selector">
       <div className="scenario-selector__header">
         <h1 className="scenario-selector__title">¿Qué quieres hacer hoy?</h1>
-        <p className="scenario-selector__subtitle">Elige una opción</p>
+        <p className="scenario-selector__subtitle">Elige una opción y Clara te guía paso a paso</p>
       </div>
       <div className="scenario-selector__cards">
         {scenarios.map((s) => (
           <button
             key={s.id}
-            className="scenario-card"
+            className={`scenario-card scenario-card--${s.id}`}
             onClick={() => onSelect(s.id)}
           >
-            <span className="scenario-card__icon">{s.icon}</span>
+            <div className="scenario-card__icon-wrap">{s.icon}</div>
             <div className="scenario-card__text">
               <span className="scenario-card__title">{s.title}</span>
               <span className="scenario-card__subtitle">{s.subtitle}</span>

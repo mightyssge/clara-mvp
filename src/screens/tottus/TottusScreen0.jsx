@@ -1,29 +1,30 @@
 import StepHighlighter from '../../components/StepHighlighter'
 import './tottus.css'
 
-export default function TottusScreen0({ onNavigate, isStepActive }) {
+export default function TottusScreen0({ onNavigate, onBack, isStepActive }) {
   return (
     <div className="tottus-screen">
       <div className="tottus-header">
+        <button className="tottus-header__back" onClick={onBack}>←</button>
         <div>
           <div className="tottus-header__logo">tottus</div>
           <div className="tottus-header__sub">Supermercado online</div>
         </div>
-        <span className="tottus-header__badge">Mi carrito (2 productos)</span>
+        <span className="tottus-header__badge">🛒 2 productos</span>
       </div>
 
       <div className="tottus-cart">
         <StepHighlighter isActive={isStepActive('tottus-s0-products')}>
           <div>
             <div className="tottus-product">
-              <span className="tottus-product__icon">🛒</span>
+              <div className="tottus-product__icon-wrap">🛒</div>
               <div className="tottus-product__info">
                 <div className="tottus-product__name">Arroz Costeño 5kg</div>
                 <div className="tottus-product__price">S/ 24.90</div>
               </div>
             </div>
-            <div className="tottus-product" style={{ marginTop: '8px' }}>
-              <span className="tottus-product__icon">🥛</span>
+            <div className="tottus-product" style={{ marginTop: '10px' }}>
+              <div className="tottus-product__icon-wrap">🥛</div>
               <div className="tottus-product__info">
                 <div className="tottus-product__name">Leche Gloria Entera 1L (x2)</div>
                 <div className="tottus-product__price">S/ 9.80</div>

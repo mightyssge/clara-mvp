@@ -1,10 +1,11 @@
 import StepHighlighter from '../../components/StepHighlighter'
 import './afp.css'
 
-export default function AfpScreen0({ onLogin, isStepActive }) {
+export default function AfpScreen0({ onLogin, onBack, isStepActive }) {
   return (
     <div className="afp-screen">
       <div className="afp-header">
+        <button className="afp-header__back" onClick={onBack}>←</button>
         <div className="afp-header__logo">AFP Habitat</div>
         <div className="afp-header__tagline">Tu futuro, nuestra misión</div>
       </div>

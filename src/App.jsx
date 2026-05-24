@@ -2,6 +2,7 @@ import { useState, useCallback } from 'react'
 import PhoneMockup from './components/PhoneMockup'
 import ClaraIcon from './components/ClaraIcon'
 import ClaraOverlay from './components/ClaraOverlay'
+import HomeScreen from './screens/HomeScreen'
 import ScenarioSelector from './screens/ScenarioSelector'
 import BcpFlow, { BCP_STEPS_SCREEN0 } from './screens/bcp/BcpFlow'
 import TottusFlow, { TOTTUS_STEPS_SCREEN0 } from './screens/tottus/TottusFlow'
@@ -12,6 +13,7 @@ import './App.css'
 
 export default function App() {
   const [phoneVariant, setPhoneVariant] = useState('ios')
+  const [showHome, setShowHome] = useState(true)
   const [activeScenario, setActiveScenario] = useState(null) // null | 'bcp' | 'tottus' | 'afp'
 
   const { isActive, currentStep, steps, activate, deactivate, nextStep, prevStep, isStepActive } =
@@ -43,6 +45,10 @@ export default function App() {
     stop()
   }
 
+  const handleHomeStart = () => {
+    setShowHome(false)
+  }
+
   const getInitialSteps = (scenario) => {
     if (scenario === 'bcp') return BCP_STEPS_SCREEN0
     if (scenario === 'tottus') return TOTTUS_STEPS_SCREEN0
@@ -63,6 +69,9 @@ export default function App() {
   }
 
   const renderScenario = () => {
+    if (showHome) {
+      return <HomeScreen onStart={handleHomeStart} />
+    }
     if (!activeScenario) {
       return <ScenarioSelector onSelect={handleScenarioSelect} />
     }
@@ -122,17 +131,20 @@ export default function App() {
 
           {activeScenario && (
             <>
-              <ClaraIcon
-                isActive={isActive}
-                onToggle={handleClaraToggle}
-                phoneVariant={phoneVariant}
-              />
+              {!isActive && (
+                <ClaraIcon
+                  isActive={isActive}
+                  onToggle={handleClaraToggle}
+                  phoneVariant={phoneVariant}
+                />
+              )}
               <ClaraOverlay
                 isActive={isActive}
                 currentStep={currentStep}
                 steps={steps}
                 onNext={nextStep}
                 onPrev={prevStep}
+                onClose={handleClaraToggle}
                 speak={speak}
                 stop={stop}
               />
